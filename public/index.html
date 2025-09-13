@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sepolia Testnet PoW Faucet - Get free test ETH">
+    <title>Sepolia PoW Faucet</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚰 Sepolia Testnet Faucet</h1>
+            <p class="subtitle">Proof of Work Protected</p>
+        </header>
+
+        <main>
+            <div class="info-box">
+                <h3>How it works:</h3>
+                <ol>
+                    <li>Enter your Ethereum address</li>
+                    <li>Solve a proof-of-work puzzle</li>
+                    <li>Receive test ETH on Sepolia</li>
+                </ol>
+                <p class="note">One claim per address every 24 hours</p>
+            </div>
+
+            <div class="claim-section">
+                <input 
+                    type="text" 
+                    id="addressInput" 
+                    placeholder="Enter your Ethereum address (0x...)"
+                    maxlength="42"
+                    autocomplete="off"
+                />
+                
+                <button id="claimButton" onclick="app.startClaim()">
+                    Get Test ETH
+                </button>
+                
+                <div id="progressContainer" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div id="progressText" class="progress-text">Initializing...</div>
+                </div>
+                
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+
+            <div class="stats-section">
+                <h3>Faucet Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Balance:</span>
+                        <span id="faucetBalance" class="stat-value">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Payout:</span>
+                        <span id="payoutAmount" class="stat-value">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Difficulty:</span>
+                        <span id="difficulty" class="stat-value">Loading...</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Network:</span>
+                        <span id="network" class="stat-value">Sepolia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recentClaims" class="recent-claims">
+                <h3>Recent Claims</h3>
+                <ul id="claimsList"></ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>Connected to Sepolia Testnet | <a href="https://sepolia.etherscan.io" target="_blank">Block Explorer</a></p>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/miner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
